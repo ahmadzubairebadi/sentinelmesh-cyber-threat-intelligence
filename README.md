@@ -155,95 +155,69 @@ SentinelMesh follows a proposed modular, multi-layer architecture designed to in
 
 4.1 High-Level System Architecture
 
-The following diagram illustrates the proposed system architecture and interactions between the major components of SentinelMesh.
+The following diagram illustrates the basic workflow and structure of SentinelMesh.
 
-flowchart TB
+<div align="center"><table>
+<tr><td align="center">👤 END USERS
 
-    U(["END USERS<br/>Security Researchers<br/>Security Analysts"])
+Security Researchers · Security Analysts
 
-    subgraph P["PRESENTATION LAYER"]
-        A["React.js / Next.js<br/>Dashboard • Threat Maps<br/>Analytics • Reports"]
-    end
+</td></tr>
+<tr><td align="center">⬇️</td></tr>
+<tr><td align="center">💻 PRESENTATION LAYER
 
-    subgraph APP["APPLICATION LAYER"]
-        B["Python / FastAPI<br/>Authentication<br/>API Gateway<br/>Access Control"]
-    end
+React.js / Next.js
 
-    subgraph INT["INTELLIGENCE PROCESSING LAYER"]
-        C["Threat Intelligence Engine"]
-        D["Vulnerability Intelligence"]
-        E["Phishing Analysis Engine"]
-        F["Threat Correlation Engine"]
-    end
+Dashboard · Threat Maps · Analytics · Reports
 
-    subgraph AI["AI & ANALYTICS LAYER"]
-        G["Machine Learning Models"]
-        H["AI Threat Analyst"]
-        I["Anomaly Detection"]
-        J["Pattern Recognition"]
-    end
+</td></tr>
+<tr><td align="center">⬇️</td></tr>
+<tr><td align="center">⚙️ APPLICATION LAYER
 
-    subgraph DB["DATA MANAGEMENT LAYER"]
-        K[("PostgreSQL Database<br/>Threat Records<br/>CVE Data<br/>Historical Intelligence")]
-    end
+Python / FastAPI
 
-    subgraph EXT["EXTERNAL INTELLIGENCE SOURCES"]
-        L["NIST NVD"]
-        M["CISA"]
-        N["MITRE ATT&CK"]
-        O["URLhaus"]
-        Q["AlienVault OTX"]
-    end
+Authentication · API Gateway · Access Control
 
-    U --> A
-    A --> B
+</td></tr>
+<tr><td align="center">⬇️</td></tr>
+<tr><td align="center">🔍 INTELLIGENCE PROCESSING
 
-    B --> C
-    B --> D
-    B --> E
-    B --> F
+Threat Intelligence · Vulnerability Analysis
 
-    C --> G
-    D --> I
-    E --> H
-    F --> J
+Phishing Detection · Threat Correlation
 
-    G --> K
-    H --> K
-    I --> K
-    J --> K
+</td></tr>
+<tr><td align="center">⬇️</td></tr>
+<tr><td align="center">🧠 AI & ANALYTICS LAYER
 
-    L --> D
-    M --> C
-    N --> C
-    O --> E
-    Q --> C
+Machine Learning · AI Threat Analyst
 
-    K --> A
+Anomaly Detection · Pattern Recognition
+
+</td></tr>
+<tr><td align="center">⬇️</td></tr>
+<tr><td align="center">🗄️ DATA MANAGEMENT LAYER
+
+PostgreSQL Database
+
+Threat Records · CVE Data · Historical Intelligence
+
+</td></tr>
+</table>⬆️ External Intelligence Sources
+
+NIST NVD · CISA · MITRE ATT&CK · URLhaus · AlienVault OTX
+
+</div>---
 
 Architecture Overview
 
-Layer| Primary Responsibility
-Presentation| User interface and interactive dashboards
-Application| API management, authentication, and authorization
-Intelligence Processing| Threat collection, enrichment, and correlation
-AI & Analytics| Machine learning, anomaly detection, and intelligent analysis
-Data Management| Intelligence storage and retrieval
-External Sources| Integration with cybersecurity intelligence providers
-
-
-### Important!
-
-When copying the code:
-
-- Keep ` ```mermaid ` exactly as written.
-- Do not add `id="..."` after the opening code fence.
-- Keep the closing ` ``` ` on its own line.
-- Save and refresh your GitHub README.
-
-**Expected result:** A proper visual architecture with connected boxes, arrows, separate layers, and external intelligence sources—not a wall of text.
-
-This is the format I recommend for SentinelMesh.
+Component| Responsibility
+Frontend| User interface
+Backend| Application logic and APIs
+Intelligence Engine| Threat information processing
+AI Engine| Intelligent threat analysis
+Database| Information storage
+External Sources| Cybersecurity intelligence
 4.2 Architecture Components
 
 Layer| Responsibility
